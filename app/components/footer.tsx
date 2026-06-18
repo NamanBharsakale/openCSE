@@ -38,6 +38,8 @@ export default function Footer() {
             <li><Link href="/#subjects" className="hover:text-[#d2b48c] transition">Subjects</Link></li>
             <li><Link href="/#contribute" className="hover:text-[#d2b48c] transition">Contribute</Link></li>
             <li><Link href="/#sponsor" className="hover:text-[#d2b48c] transition">Sponsor</Link></li>
+            <li><Link href="/quiz" className="hover:text-[#d2b48c] transition">Quiz</Link></li>
+            <li><Link href="/bookmarks" className="hover:text-[#d2b48c] transition">Bookmarks</Link></li>
           </ul>
         </div>
 

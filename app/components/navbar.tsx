@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { Road_Rage } from "next/font/google";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const roadRage = Road_Rage({
   variable: "--font-road-rage",
@@ -11,12 +12,32 @@ const roadRage = Road_Rage({
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menuOpen]);
+
+  const linkClass = (href: string) => {
+    const isActive = !href.includes("#") && pathname === href;
+    return `hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer${
+      isActive ? " text-[#d2b48c] underline underline-offset-4" : ""
+    }`;
+  };
 
   return (
-    <nav className="fixed h-14 top-0 inset-x-0 z-50 flex justify-between items-center pr-6 pl-4 py-1 bg-[#1B0D00] text-white">
+    <nav ref={navRef} className="fixed h-14 top-0 inset-x-0 z-50 flex justify-between items-center pr-6 pl-4 py-1 bg-[#1B0D00] text-white">
       <Link href="/"><div className="flex items-center gap-1">
         <img src="/mascot.png" alt="openCSE" className="w-8 h-11 pt-0.5" />
-        {/* <img src="/logo.png" alt="openCSE" className="w-38 h-17" /> */}
         <span
           className={`${roadRage.className} text-3xl font-bold`}
           style={{ color: "white", fontSize: "30px" }}
@@ -38,24 +59,24 @@ export default function Navbar() {
         }}
       >
         <li>
-          <Link href="/" className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+          <Link href="/" className={linkClass("/")}>
             HOME
           </Link>
         </li>
         <li>
-          <Link href="/#subjects" className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">SUBJECTS</Link>
+          <Link href="/#subjects" className={linkClass("/#subjects")}>SUBJECTS</Link>
         </li>
         <li>
-          <Link href="/#contribute" className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">CONTRIBUTE</Link>
+          <Link href="/#contribute" className={linkClass("/#contribute")}>CONTRIBUTE</Link>
         </li>
         <li>
-          <Link href="/#sponsor" className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">SPONSOR</Link>
+          <Link href="/#sponsor" className={linkClass("/#sponsor")}>SPONSOR</Link>
         </li>
         <li>
-          <Link href="/quiz" className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">QUIZ</Link>
+          <Link href="/quiz" className={linkClass("/quiz")}>QUIZ</Link>
         </li>
         <li>
-          <Link href="/bookmarks" className="hover:opacity-80 transition-opacity">
+          <Link href="/bookmarks" className={linkClass("/bookmarks")}>
             BOOKMARKS
           </Link>
         </li>
@@ -64,6 +85,7 @@ export default function Navbar() {
       <button
         className="md:hidden flex flex-col justify-center items-center w-10 h-10 cursor-pointer"
         aria-label="Toggle menu"
+        aria-expanded={menuOpen}
         onClick={() => setMenuOpen((open) => !open)}
       >
         <span
@@ -98,28 +120,33 @@ export default function Navbar() {
           }}
         >
           <li>
-            <Link href="/" onClick={() => setMenuOpen(false)} className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+            <Link href="/" onClick={() => setMenuOpen(false)} className={linkClass("/")}>
               HOME
             </Link>
           </li>
           <li>
-            <Link href="/#subjects" onClick={() => setMenuOpen(false)} className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+            <Link href="/#subjects" onClick={() => setMenuOpen(false)} className={linkClass("/#subjects")}>
               SUBJECTS
             </Link>
           </li>
           <li>
-            <Link href="/#contribute" onClick={() => setMenuOpen(false)} className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+            <Link href="/#contribute" onClick={() => setMenuOpen(false)} className={linkClass("/#contribute")}>
               CONTRIBUTE
             </Link>
           </li>
           <li>
-            <Link href="/#sponsor" onClick={() => setMenuOpen(false)} className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+            <Link href="/#sponsor" onClick={() => setMenuOpen(false)} className={linkClass("/#sponsor")}>
               SPONSOR
             </Link>
           </li>
           <li>
-            <Link href="/quiz" onClick={() => setMenuOpen(false)} className="hover:text-[#d2b48c] transition-colors duration-200 cursor-pointer">
+            <Link href="/quiz" onClick={() => setMenuOpen(false)} className={linkClass("/quiz")}>
               QUIZ
+            </Link>
+          </li>
+          <li>
+            <Link href="/bookmarks" onClick={() => setMenuOpen(false)} className={linkClass("/bookmarks")}>
+              BOOKMARKS
             </Link>
           </li>
         </ul>
