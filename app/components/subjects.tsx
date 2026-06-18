@@ -119,7 +119,7 @@ const subjectCodes: Record<string, string> = {
   "Information Retrieval": "ir",
   "Management Information Systems": "mis",
   "VLSI and Embedded Systems": "vlsi",
-  "Entrepreneurship & Startup": "es",
+  "Entrepreneurship & Startup": "ent",
   "Financial Management": "fm",
   "Robotic Access Automation": "raa",
   "Marketing Management": "mm",
